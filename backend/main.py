@@ -121,7 +121,7 @@ def get_agent_readable_catalog(db: Session = Depends(get_db)):
 
 
 # ---------------------------------------------------------------------------
-# POST /simulate-attack — 2 AM Midnight Failure Simulator for Judges
+# POST /simulate-attack — Adversarial Attack & Failure Mode Simulator
 # ---------------------------------------------------------------------------
 class AttackSimulationRequest(BaseModel):
     attack_type: str  # "price_mismatch" | "spend_cap_exceeded" | "duplicate_replay" | "stock_outage"
@@ -130,7 +130,7 @@ class AttackSimulationRequest(BaseModel):
 @app.post("/simulate-attack")
 def simulate_attack(body: AttackSimulationRequest, db: Session = Depends(get_db)):
     """
-    Simulates adversarial scenarios / 2 AM edge case failures to prove the policy layer's
+    Simulates adversarial scenarios / edge case failures to prove the policy layer's
     deterministic rejection and audit logging capability.
     """
     from policy import validate_and_process_cart

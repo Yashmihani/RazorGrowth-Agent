@@ -16,7 +16,7 @@
 
 - 🎬 **5-Minute Pitch Video**: <!-- ADD YOUR 5-MINUTE PITCH VIDEO LINK HERE --> *(Pitch Video Link - Add YouTube/Loom URL)*
 - 🌐 **Live Merchant Catalog Feed (ACP Protocol)**: [`GET /catalog.json`](http://localhost:8000/catalog.json)
-- 📄 **2 AM Failure Mode Analysis**: [`docs/WHAT_BROKE_AT_2AM.md`](docs/WHAT_BROKE_AT_2AM.md)
+- 📄 **Policy Safeguards & Failure Mode Analysis**: [`docs/FAILURE_MODE_ANALYSIS.md`](docs/FAILURE_MODE_ANALYSIS.md)
 
 ---
 
@@ -246,7 +246,7 @@ Open **[http://localhost:3000](http://localhost:3000)** (or `http://localhost:30
 | `POST` | `/webhooks/razorpay` | Verify Razorpay webhook signature & mark order as `paid` |
 | `GET` | `/audit-log` | Return recent audit trail entries (newest first) |
 | `GET` | `/orders/{id}` | Return order details + full audit history |
-| `POST` | `/simulate-attack` | 2 AM Midnight Failure Simulator for judge testing |
+| `POST` | `/simulate-attack` | Adversarial Attack & Failure Mode Simulator |
 
 ---
 

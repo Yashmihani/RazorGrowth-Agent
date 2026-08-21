@@ -416,7 +416,7 @@
   line-height: 1.5;
 }
 
-/* ── 2 AM Midnight Failure Simulator Controls ────────────────────────────── */
+/* ── Adversarial Failure Simulator Controls ────────────────────────────── */
 .simulatorSection {
   margin-bottom: 4rem;
   background: var(--bg-card);

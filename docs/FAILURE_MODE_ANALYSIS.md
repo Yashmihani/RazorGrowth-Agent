@@ -1,9 +1,9 @@
-# What Broke at 2 AM & How We Got Out
+# Policy Safeguards & Adversarial Failure Analysis
 **RazorGrowth Agent — Razorpay AI Buildathon (Track 01: AI Growth & Agentic Commerce)**
 
 ---
 
-## 💥 What Broke at 2 AM: The Unbounded Agent Nightmare
+## 💥 Autonomous Agent Vulnerabilities & Production Risks
 
 When building autonomous AI commerce agents, standard agent implementations break down in production due to 4 fatal failure modes:
 
@@ -25,9 +25,9 @@ When building autonomous AI commerce agents, standard agent implementations brea
 
 ---
 
-## 🛡️ How We Got Out: The Architectural Split & Policy Gate
+## 🛡️ Architectural Solution: The Deterministic Policy Gate
 
-We solved all 4 midnight failures by enforcing a **strict, non-negotiable architectural boundary**:
+We solved all 4 production vulnerabilities by enforcing a **strict, non-negotiable architectural boundary**:
 
 > **Rule 1:** The LLM Agent (`agent.py`) is ONLY allowed to *propose* a cart. It NEVER touches the database state, NEVER imports `policy.py`, and NEVER calls `razorpay_client.py`.
 >
@@ -35,7 +35,7 @@ We solved all 4 midnight failures by enforcing a **strict, non-negotiable archit
 
 ```
 ┌────────────────────────────────┐
-│   Agent (LangGraph + Claude)   │
+│   Agent (LangGraph + Llama 3)  │
 │   • Parses NL Buyer Request    │
 │   • Proposes Cart (JSON only)  │
 └───────────────┬────────────────┘
@@ -67,4 +67,3 @@ We solved all 4 midnight failures by enforcing a **strict, non-negotiable archit
    - Hard Reject: Cart total > ₹5,000.
    - Human Approval Required: Cart total > ₹2,000 $\rightarrow$ Status set to `pending_approval` until human approves via `/orders/{id}/approve`.
 4. **Immutable Postgres Audit Logging:** Every decision (approved, rejected, pending_approval) writes an immutable `AuditLog` entry with structured JSON details.
-
