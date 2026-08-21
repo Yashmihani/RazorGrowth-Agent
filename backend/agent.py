@@ -66,7 +66,7 @@ def _call_llm(system_prompt: str, user_message: str, max_tokens: int = 500) -> s
     if GROQ_API_KEY:
         try:
             from groq import Groq
-            client = Groq(api_key=GROQ_API_KEY)
+            client = Groq(api_key=GROQ_API_KEY, timeout=4.0)
             completion = client.chat.completions.create(
                 model="llama-3.3-70b-versatile",
                 messages=[
@@ -95,7 +95,7 @@ def _call_llm(system_prompt: str, user_message: str, max_tokens: int = 500) -> s
                 ],
                 "max_tokens": max_tokens,
             }
-            resp = httpx.post("https://openrouter.ai/api/v1/chat/completions", json=payload, headers=headers, timeout=10.0)
+            resp = httpx.post("https://openrouter.ai/api/v1/chat/completions", json=payload, headers=headers, timeout=4.0)
             if resp.status_code == 200:
                 data = resp.json()
                 return data["choices"][0]["message"]["content"].strip()
@@ -106,7 +106,7 @@ def _call_llm(system_prompt: str, user_message: str, max_tokens: int = 500) -> s
     if ANTHROPIC_API_KEY:
         try:
             from anthropic import Anthropic
-            client = Anthropic(api_key=ANTHROPIC_API_KEY)
+            client = Anthropic(api_key=ANTHROPIC_API_KEY, timeout=4.0)
             resp = client.messages.create(
                 model="claude-sonnet-4-6",
                 max_tokens=max_tokens,
@@ -153,8 +153,13 @@ def _smart_rule_parse(user_request: str) -> dict:
     categories = ["cleanser", "moisturizer", "serum", "sunscreen", "toner", "mask"]
     category = next((cat for cat in categories if cat in text), None)
 
+    # Extract requested quantity (e.g. "5 packs", "3 units", "buy 5", "10x")
+    qty_match = re.search(r'(\d+)\s*(?:packs|units|items|pieces|x|count|bottles|tubs)', text) or re.search(r'\bbuy\s+(\d+)', text)
+    quantity = int(qty_match.group(1)) if qty_match else 1
+
     return {
         "budget": budget,
+        "quantity": quantity,
         "skin_type": skin_type,
         "concern": concern,
         "category": category,
@@ -305,11 +310,18 @@ def propose_cart(state: AgentState) -> dict:
         cart = []
         running = 0
         selected_names = []
-        for p in matching:
-            if running + p["price"] <= budget_paise and len(cart) < 3:
-                cart.append({"product_id": p["id"], "quantity": 1, "price": p["price"]})
-                running += p["price"]
-                selected_names.append(p["name"])
+        requested_qty = constraints.get("quantity", 1)
+
+        if requested_qty > 1 and matching:
+            p = matching[0]
+            cart.append({"product_id": p["id"], "quantity": requested_qty, "price": p["price"]})
+            selected_names.append(f"{requested_qty}x {p['name']}")
+        else:
+            for p in matching:
+                if running + p["price"] <= budget_paise and len(cart) < 3:
+                    cart.append({"product_id": p["id"], "quantity": 1, "price": p["price"]})
+                    running += p["price"]
+                    selected_names.append(p["name"])
 
         reasoning = (
             f"Selected {', '.join(selected_names)} for your "
