@@ -16,7 +16,7 @@
 
 - 🎬 **5-Minute Pitch Video**: [Watch Demo Video on YouTube/Loom](https://youtu.be/your-video-link-here)
 - 🌐 **Live Merchant Catalog Feed (ACP Protocol)**: [`GET /catalog.json`](http://localhost:8000/catalog.json)
-- 📄 **2 AM Failure Mode Analysis & Video Script**: [`docs/WHAT_BROKE_AT_2AM.md`](docs/WHAT_BROKE_AT_2AM.md)
+- 📄 **2 AM Failure Mode Analysis**: [`docs/WHAT_BROKE_AT_2AM.md`](docs/WHAT_BROKE_AT_2AM.md)
 
 ---
 

@@ -68,12 +68,3 @@ We solved all 4 midnight failures by enforcing a **strict, non-negotiable archit
    - Human Approval Required: Cart total > ₹2,000 $\rightarrow$ Status set to `pending_approval` until human approves via `/orders/{id}/approve`.
 4. **Immutable Postgres Audit Logging:** Every decision (approved, rejected, pending_approval) writes an immutable `AuditLog` entry with structured JSON details.
 
----
-
-## 🎬 5-Minute Video Script for Buildathon Submission
-
-1. **[0:00 - 0:45] Intro & Problem Statement:** Show the Razorpay Buildathon prompt: "Build an agent that makes a merchant transactable by AI buyers end to end." Explain why blind agent execution fails (price hallucinations, stock outages).
-2. **[0:45 - 2:00] Live Demo — Auto-Approval Flow ($\le$ ₹2,000):** Enter "I have oily skin, budget ₹1500, need something for acne". Show LangGraph parsing constraints $\rightarrow$ Policy auto-approving $\rightarrow$ Audit trail updated.
-3. **[2:00 - 3:15] Live Demo — Human Approval Gate (> ₹2,000):** Enter "I need a complete luxury routine for dry skin, budget ₹4000". Show Policy flagging as `⏳ Needs Approval` $\rightarrow$ Click "Approve Order" $\rightarrow$ Razorpay Payment Link generated!
-4. **[3:15 - 4:30] Live Demo — 2 AM Midnight Failure Simulator:** Click the 4 attack simulator buttons in the UI (*LLM Price Hallucination*, *Spend Cap Breach*, *Duplicate Replay*, *Stock Outage*). Show how the policy layer catches every single attack with zero LLM guesswork.
-5. **[4:30 - 5:00] Conclusion & Architecture:** Highlight `catalog.json` ACP agent-readable feed and audit logging compliance.
