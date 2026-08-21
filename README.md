@@ -14,7 +14,7 @@
 
 ## 📽️ Submission Video & Live Demo
 
-- 🎬 **5-Minute Pitch Video**: <!-- ADD YOUR 5-MINUTE PITCH VIDEO LINK HERE --> *(Pitch Video Link - Add YouTube/Loom URL)*
+- 🎬 **5-Minute Pitch Video**: [Watch Demo Video on Loom](https://www.loom.com/share/28cbe2dad3834ad9aea497bf9cf5e335)
 - 🌐 **Live Merchant Catalog Feed (ACP Protocol)**: [`GET /catalog.json`](http://localhost:8000/catalog.json)
 - 📄 **Policy Safeguards & Failure Mode Analysis**: [`docs/FAILURE_MODE_ANALYSIS.md`](docs/FAILURE_MODE_ANALYSIS.md)
 
