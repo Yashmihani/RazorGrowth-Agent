@@ -1,0 +1,79 @@
+@import url('https://api.fontshare.com/v2/css?f[]=satoshi@700,500,400&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+:root {
+  --bg-dark: #0b0b0e;
+  --bg-card: #121218;
+  --bg-card-hover: #181822;
+  --bg-input: #151520;
+  
+  --border-gold: rgba(229, 169, 60, 0.25);
+  --border-subtle: rgba(255, 255, 255, 0.06);
+  --border-focus: #e5a93c;
+
+  --accent-gold: #e5a93c;
+  --accent-gold-bright: #f5c46b;
+  --accent-cream: #f4f2ed;
+  --text-primary: #ffffff;
+  --text-secondary: #8a8a93;
+  --text-muted: #5e5e6e;
+
+  --status-approved: #2ecc71;
+  --status-pending: #f39c12;
+  --status-rejected: #e74c3c;
+
+  --font-display: 'Satoshi', 'Space Grotesk', -apple-system, sans-serif;
+  --font-body: 'Inter', -apple-system, sans-serif;
+  --font-code: 'JetBrains Mono', monospace;
+
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 14px;
+  --radius-pill: 9999px;
+
+  --glow-gold: 0 0 30px rgba(229, 169, 60, 0.18);
+  --glow-card: 0 10px 40px rgba(0, 0, 0, 0.6);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  min-height: 100%;
+  background-color: var(--bg-dark);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Background Grid Pattern (Matching Buildathon Site) */
+.bg-grid {
+  background-image: 
+    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: 50px 50px;
+  background-position: center top;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-dark);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(229, 169, 60, 0.25);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(229, 169, 60, 0.5);
+}
