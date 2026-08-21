@@ -121,6 +121,31 @@ def get_agent_readable_catalog(db: Session = Depends(get_db)):
 
 
 # ---------------------------------------------------------------------------
+# POST /reset-demo — Instantly clear orders & audit logs for fresh demo recording
+# ---------------------------------------------------------------------------
+@app.post("/reset-demo")
+def reset_demo(db: Session = Depends(get_db)):
+    """
+    Deletes all previous orders and audit logs, and resets product stock levels.
+    """
+    from models import AuditLog, Order, Product
+
+    audit_count = db.query(AuditLog).delete()
+    order_count = db.query(Order).delete()
+
+    products = db.query(Product).all()
+    for p in products:
+        if p.stock < 50:
+            p.stock = 80
+
+    db.commit()
+    return {
+        "status": "success",
+        "message": f"Cleared {order_count} orders, {audit_count} audit logs, and reset stock levels for demo recording.",
+    }
+
+
+# ---------------------------------------------------------------------------
 # POST /simulate-attack — Adversarial Attack & Failure Mode Simulator
 # ---------------------------------------------------------------------------
 class AttackSimulationRequest(BaseModel):

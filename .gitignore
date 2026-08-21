@@ -9,6 +9,7 @@ venv/
 .venv/
 __pycache__/
 *.pyc
+backend/__pycache__/
 
 # Node / Next.js
 node_modules/
