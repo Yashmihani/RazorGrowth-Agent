@@ -14,7 +14,7 @@
 
 ## 📽️ Submission Video & Live Demo
 
-- 🎬 **5-Minute Pitch Video**: [Watch Demo Video on YouTube/Loom](https://youtu.be/your-video-link-here)
+- 🎬 **5-Minute Pitch Video**: <!-- ADD YOUR 5-MINUTE PITCH VIDEO LINK HERE --> *(Pitch Video Link - Add YouTube/Loom URL)*
 - 🌐 **Live Merchant Catalog Feed (ACP Protocol)**: [`GET /catalog.json`](http://localhost:8000/catalog.json)
 - 📄 **2 AM Failure Mode Analysis**: [`docs/WHAT_BROKE_AT_2AM.md`](docs/WHAT_BROKE_AT_2AM.md)
 
@@ -189,8 +189,8 @@ Stream of immutable audit trail entries logged directly into PostgreSQL:
 
 ### 1. Clone the Repository
 ```bash
-git clone https://github.com/your-username/razorgrowth-agent.git
-cd razorgrowth-agent
+git clone https://github.com/TechySan031/RazorGrowth-Agent.git
+cd RazorGrowth-Agent
 ```
 
 ### 2. Configure Environment Variables
