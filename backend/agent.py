@@ -225,13 +225,23 @@ def search_catalog(state: AgentState) -> dict:
     budget_paise = (constraints.get("budget") or 99999) * 100
     query = query.filter(Product.price <= budget_paise)
 
-    products = query.order_by(Product.price.asc()).limit(15).all()
+    user_request_str = (state.get("user_request") or "").lower()
+    is_luxury = "luxury" in user_request_str or "premium" in user_request_str or (constraints.get("budget") or 0) >= 3000
+
+    if is_luxury:
+        products = query.order_by(Product.price.desc()).limit(15).all()
+    else:
+        products = query.order_by(Product.price.asc()).limit(15).all()
+
     matching = [p.to_dict() for p in products]
 
     # If strict filter returned 0, relax category/concern filter to guarantee items
     if not matching:
         query = db.query(Product).filter(Product.stock > 0, Product.price <= budget_paise)
-        products = query.order_by(Product.price.asc()).limit(10).all()
+        if is_luxury:
+            products = query.order_by(Product.price.desc()).limit(10).all()
+        else:
+            products = query.order_by(Product.price.asc()).limit(10).all()
         matching = [p.to_dict() for p in products]
 
     return {"matching_products": matching}
